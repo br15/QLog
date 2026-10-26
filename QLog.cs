@@ -175,7 +175,7 @@ namespace QLog
         }
         private static string BuildLogFileName()
         {
-            return $@"{destinationDirectory}\{machineName}_{applicationName}_{processId}_{DateTime.Now.ToString("yyyy'-'MM'-'dd'_'HH'-'mm'-'ss")}_Seg{logFilesWritten}.qlog";
+            return $@"{destinationDirectory}\{machineName}_{applicationName}_{processId}_{DateTime.Now:yyyy'-'MM'-'dd'_'HH'-'mm'-'ss}_Seg{logFilesWritten}.qlog";
         }
         private static void QueueMessage(string message, Level logLevel = Level.INFO)
         {
@@ -365,7 +365,7 @@ namespace QLog
                 if (switchFile)
                 {
                     // Close our current log file if we have one. This might be the first time through. 
-                    if (swLogFile != null) swLogFile.Close();
+                    swLogFile?.Close();
 
                     // Create a new log file.
                     CreateLogFile();
@@ -471,7 +471,7 @@ namespace QLog
 
         public override string ToString()
         {
-            return $"{logLevel} {seqNo:n0} {timestamp.ToString("dd/MM/yyyy-HH:mm:ss.ffff")} {threadId} {caller} {message}";
+            return $"{logLevel} {seqNo:n0} {timestamp:dd/MM/yyyy-HH:mm:ss.ffff} {threadId} {caller} {message}";
         }
     }
 }
